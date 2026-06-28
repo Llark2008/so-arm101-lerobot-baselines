@@ -1,0 +1,27 @@
+experiment:
+  name: act_20demos
+  version: v0.1
+  purpose: first ACT baseline on 20 fixed-position demonstrations
+
+dataset:
+  repo_id: "${ACT20_DATASET_REPO_ID}"
+  local_name: dataset_v0_20_fixed
+  episodes: 20
+  task: cube_pick_place_fixed
+
+policy:
+  type: act
+  device: "${TRAIN_DEVICE}"
+  notes:
+    - Keep this as close as possible to the official LeRobot ACT defaults.
+    - Change only what is needed for local hardware, memory, and dataset keys.
+
+training:
+  output_dir: outputs/act_20demos
+  wandb_enable: "${WANDB_ENABLE}"
+  expected_artifact: outputs/act_20demos/checkpoints/last/pretrained_model
+
+evaluation:
+  trials: 20
+  result_file: results/act_20_eval.csv
+  condition: fixed

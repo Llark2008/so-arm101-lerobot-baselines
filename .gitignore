@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.venv/
+venv/
+
+# Large robot-learning artifacts
+data/
+datasets/
+outputs/
+checkpoints/
+wandb/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.bag
+*.safetensors
+*.pt
+*.pth
+
+# Local system files
+.DS_Store
+Thumbs.db
+
+# Keep media directory but avoid committing raw large videos by default.
+media/*.mp4
+media/*.mov
+media/*.avi
+media/*.mkv

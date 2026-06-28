@@ -1,0 +1,28 @@
+experiment:
+  name: diffusion_50demos
+  version: v0.1
+  purpose: optional second-model comparison on 50 fixed-position demonstrations
+
+dataset:
+  repo_id: "${ACT50_DATASET_REPO_ID}"
+  local_name: dataset_v1_50_fixed
+  episodes: 50
+  task: cube_pick_place_fixed
+
+policy:
+  type: diffusion
+  device: "${TRAIN_DEVICE}"
+  status: feasibility_check_required
+  notes:
+    - Confirm the installed LeRobot version supports Diffusion Policy before treating this as required.
+    - If unsupported, document the blocker and keep this for Version 0.2.
+
+training:
+  output_dir: outputs/diffusion_50demos
+  wandb_enable: "${WANDB_ENABLE}"
+  expected_artifact: outputs/diffusion_50demos/checkpoints/last/pretrained_model
+
+evaluation:
+  trials: 20
+  result_file: results/diffusion_50_eval.csv
+  condition: fixed

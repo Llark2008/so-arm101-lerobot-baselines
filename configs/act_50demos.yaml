@@ -1,0 +1,27 @@
+experiment:
+  name: act_50demos
+  version: v0.1
+  purpose: stable ACT baseline on 50 fixed-position demonstrations
+
+dataset:
+  repo_id: "${ACT50_DATASET_REPO_ID}"
+  local_name: dataset_v1_50_fixed
+  episodes: 50
+  task: cube_pick_place_fixed
+
+policy:
+  type: act
+  device: "${TRAIN_DEVICE}"
+  notes:
+    - Match ACT-20 settings unless there is a documented reason to change them.
+    - The primary comparison is data amount, not hyperparameter tuning.
+
+training:
+  output_dir: outputs/act_50demos
+  wandb_enable: "${WANDB_ENABLE}"
+  expected_artifact: outputs/act_50demos/checkpoints/last/pretrained_model
+
+evaluation:
+  trials: 20
+  result_file: results/act_50_eval.csv
+  condition: fixed
