@@ -49,6 +49,7 @@ The required baseline is ACT. Diffusion Policy is treated as a preferred second-
 │   ├── setup.md
 │   ├── experiment_plan.md
 │   ├── step_by_step_guide.md
+│   ├── step_by_step_guide_zh.md
 │   ├── data_collection.md
 │   ├── evaluation_protocol.md
 │   ├── troubleshooting.md
@@ -96,7 +97,7 @@ The required baseline is ACT. Diffusion Policy is treated as a preferred second-
 DRY_RUN=0 ./scripts/record_dataset.sh dataset_v0_20_fixed 20
 ```
 
-5. Follow [docs/step_by_step_guide.md](docs/step_by_step_guide.md) week by week.
+5. Follow [docs/step_by_step_guide.md](docs/step_by_step_guide.md) week by week. 中文版见 [docs/step_by_step_guide_zh.md](docs/step_by_step_guide_zh.md)。
 
 ## Minimum Completion Standard
 
