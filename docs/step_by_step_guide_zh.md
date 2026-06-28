@@ -117,6 +117,12 @@ docs/setup.md
 
 ## 3. 遥操作烟雾测试
 
+更详细的界面说明和操作流程见：
+
+```text
+docs/teleoperation_smoke_test_zh.md
+```
+
 先 dry-run：
 
 ```bash

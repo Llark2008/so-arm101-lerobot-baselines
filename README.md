@@ -50,6 +50,7 @@ The required baseline is ACT. Diffusion Policy is treated as a preferred second-
 │   ├── experiment_plan.md
 │   ├── step_by_step_guide.md
 │   ├── step_by_step_guide_zh.md
+│   ├── teleoperation_smoke_test_zh.md
 │   ├── data_collection.md
 │   ├── evaluation_protocol.md
 │   ├── troubleshooting.md

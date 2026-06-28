@@ -7,10 +7,10 @@ Use this file as the reproducibility record for the local SO-ARM101 setup.
 | Item | Value |
 |---|---|
 | Robot arm | SO-ARM101 / SO-101 |
-| Leader device | TODO |
+| Leader device | SO-ARM101 / SO-101 leader arm |
 | Motors | TODO |
 | Power supply | TODO |
-| Camera | TODO |
+| Camera | OpenCV-0, configured as `front` |
 | Computer | TODO |
 | OS | TODO |
 | Table/workspace | TODO |
@@ -22,25 +22,26 @@ Use this file as the reproducibility record for the local SO-ARM101 setup.
 | Item | Version / Notes |
 |---|---|
 | Python | TODO |
-| LeRobot | TODO |
-| PyTorch | TODO |
-| Feetech SDK | TODO |
-| Camera backend | TODO |
-| Hugging Face account/repo | TODO |
+| LeRobot | 0.4.4 |
+| PyTorch | 2.7.1 |
+| Feetech SDK | feetech-servo-sdk 1.0.0 |
+| Camera backend | OpenCV camera index 0 |
+| Hugging Face account/repo | `Llark/so-arm101-pick-place-v0`, `Llark/so-arm101-pick-place-v0-20`, `Llark/so-arm101-pick-place-v1-50` |
 
 ## Device Ports
 
 | Device | Port | Stable? | Notes |
 |---|---|---|---|
-| follower arm | TODO | TODO | TODO |
-| leader arm/controller | TODO | TODO | TODO |
-| camera | TODO | TODO | TODO |
+| follower arm | `/dev/tty.usbmodem5B140341201` | TODO | calibrated successfully |
+| leader arm/controller | `/dev/tty.usbmodem5B141139861` | TODO | calibrated successfully |
+| camera | OpenCV index `0` | TODO | configured as `front` |
 
 ## Calibration Record
 
 | Date | Robot ID | Calibration status | Notes |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| 2026-06-28 | `so101_follower` | success | follower arm calibrated on `/dev/tty.usbmodem5B140341201` |
+| 2026-06-28 | `so101_leader` | success | leader arm calibrated on `/dev/tty.usbmodem5B141139861` |
 
 ## Workspace Layout
 
@@ -56,7 +57,7 @@ Add a top-down photo or diagram in `media/` and link it here.
 
 ## Week 0 Acceptance Criteria
 
-- [ ] Arm can be calibrated.
+- [x] Arm can be calibrated.
 - [ ] Teleoperation starts reliably.
 - [ ] Camera stream is stable.
 - [ ] Five consecutive teleoperated pick-and-place attempts succeed.
