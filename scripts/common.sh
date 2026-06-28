@@ -3,11 +3,29 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+load_env_defaults() {
+  local env_file="$1"
+  local line name
+
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    [[ -z "${line}" || "${line}" =~ ^[[:space:]]*# ]] && continue
+    line="${line#export }"
+    name="${line%%=*}"
+    name="${name//[[:space:]]/}"
+
+    if [[ ! "${name}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]]; then
+      echo "Invalid .env assignment: ${line}" >&2
+      exit 1
+    fi
+
+    if [[ -z "${!name+x}" ]]; then
+      eval "export ${line}"
+    fi
+  done < "${env_file}"
+}
+
 if [[ -f "${PROJECT_ROOT}/.env" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "${PROJECT_ROOT}/.env"
-  set +a
+  load_env_defaults "${PROJECT_ROOT}/.env"
 fi
 
 DRY_RUN="${DRY_RUN:-1}"
