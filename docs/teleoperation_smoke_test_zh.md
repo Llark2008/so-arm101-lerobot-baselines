@@ -84,6 +84,8 @@ DRY_RUN=0 ./scripts/teleoperate_smoke_test.sh
 
 它只控制机器人，不保存训练数据。
 
+如果你提前完成了 smoke test 动作，例如已经确认 follower 能跟随、夹爪能开合、相机也正常，不需要等任何倒计时。直接在终端按 `Ctrl+C` 退出即可。
+
 正式采数据使用：
 
 ```bash
@@ -110,7 +112,56 @@ LeRobot recording 里有几个键会影响流程：
 
 如果 macOS 不允许终端监听键盘，这些按键可能没有反应。那时先用固定 episode 时间完成采集，必要时用 `Ctrl+C` 停止。
 
-## 7. 第一次 smoke test 建议流程
+## 7. 如果提前完成 episode 或 reset 怎么办
+
+正式 recording 分成两个阶段：
+
+1. `episode_time_s`：真正录这一条 demonstration。
+2. `reset_time_s`：不保存训练 episode，用来把方块和机械臂恢复到下一条的初始状态。
+
+当前 `.env` 配置是：
+
+```bash
+EPISODE_TIME_S=20
+RESET_TIME_S=10
+```
+
+如果一条 demonstration 提前完成了：
+
+1. 先让物体在盒子里稳定 0.5-1 秒。
+2. 然后按右箭头。
+3. LeRobot 会提前结束当前 episode，并进入 reset 阶段。
+4. 这条 episode 会被保存。
+
+如果 reset 提前完成了：
+
+1. 确认方块已经回到标记位置。
+2. 确认机械臂回到安全开始姿态。
+3. 按右箭头。
+4. LeRobot 会提前结束 reset，进入下一条 episode。
+
+如果当前 episode 失败了，例如没抓到、掉了、撞了、相机被挡住：
+
+1. 按左箭头。
+2. LeRobot 会丢弃当前 episode。
+3. 你重新录这一条。
+
+如果你想停止整个录制：
+
+```text
+Esc
+```
+
+如果键盘监听不工作，先不要强行录 20 条。可以把 `.env` 里的时间调短，例如：
+
+```bash
+EPISODE_TIME_S=12
+RESET_TIME_S=5
+```
+
+然后重新运行 recording。第一次正式采集前，建议先录 2 条测试数据确认流程。
+
+## 8. 第一次 smoke test 建议流程
 
 1. 不放方块，只测试空动作 1 分钟。
 2. 放方块，但不抓，只靠近和离开 3 次。

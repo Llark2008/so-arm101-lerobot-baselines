@@ -29,6 +29,7 @@ cmd="${LEROBOT_RECORD_CMD:-lerobot-record} \
   ${camera_arg} \
   --dataset.repo_id=${DATASET_REPO_ID} \
   --dataset.num_episodes=${NUM_EPISODES} \
+  --dataset.single_task='${TASK_DESCRIPTION:-Pick up the cube and place it into the box}' \
   --dataset.episode_time_s=${EPISODE_TIME_S:-20} \
   --dataset.reset_time_s=${RESET_TIME_S:-10} \
   --dataset.fps=${FPS:-30} \
