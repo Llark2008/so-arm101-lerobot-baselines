@@ -10,6 +10,11 @@ require_var ROBOT_ID
 require_var TELEOP_PORT
 require_var TELEOP_ID
 
+camera_arg=""
+if [[ -n "${ROBOT_CAMERAS:-}" ]]; then
+  camera_arg=" --robot.cameras='${ROBOT_CAMERAS}'"
+fi
+
 cmd="${LEROBOT_TELEOPERATE_CMD:-lerobot-teleoperate} \
   --robot.type=${ROBOT_TYPE:-so101_follower} \
   --robot.port=${ROBOT_PORT} \
@@ -17,6 +22,7 @@ cmd="${LEROBOT_TELEOPERATE_CMD:-lerobot-teleoperate} \
   --teleop.type=${TELEOP_TYPE:-so101_leader} \
   --teleop.port=${TELEOP_PORT} \
   --teleop.id=${TELEOP_ID} \
+  ${camera_arg} \
   --display_data=true"
 
 run_cmd "${cmd}"

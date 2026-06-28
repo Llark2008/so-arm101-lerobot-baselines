@@ -14,6 +14,11 @@ require_var TELEOP_PORT
 require_var TELEOP_ID
 require_var DATASET_REPO_ID
 
+camera_arg=""
+if [[ -n "${ROBOT_CAMERAS:-}" ]]; then
+  camera_arg=" --robot.cameras='${ROBOT_CAMERAS}'"
+fi
+
 cmd="${LEROBOT_RECORD_CMD:-lerobot-record} \
   --robot.type=${ROBOT_TYPE:-so101_follower} \
   --robot.port=${ROBOT_PORT} \
@@ -21,6 +26,7 @@ cmd="${LEROBOT_RECORD_CMD:-lerobot-record} \
   --teleop.type=${TELEOP_TYPE:-so101_leader} \
   --teleop.port=${TELEOP_PORT} \
   --teleop.id=${TELEOP_ID} \
+  ${camera_arg} \
   --dataset.repo_id=${DATASET_REPO_ID} \
   --dataset.num_episodes=${NUM_EPISODES} \
   --dataset.episode_time_s=${EPISODE_TIME_S:-20} \

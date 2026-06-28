@@ -11,10 +11,16 @@ require_var ROBOT_PORT
 require_var ROBOT_ID
 require_var POLICY_PATH
 
+camera_arg=""
+if [[ -n "${ROBOT_CAMERAS:-}" ]]; then
+  camera_arg=" --robot.cameras='${ROBOT_CAMERAS}'"
+fi
+
 cmd="${LEROBOT_EVAL_CMD:-lerobot-eval} \
   --robot.type=${ROBOT_TYPE:-so101_follower} \
   --robot.port=${ROBOT_PORT} \
   --robot.id=${ROBOT_ID} \
+  ${camera_arg} \
   --policy.path=${POLICY_PATH} \
   --eval.n_episodes=${EVAL_TRIALS:-20} \
   --eval.episode_time_s=${EPISODE_TIME_S:-20} \

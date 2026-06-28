@@ -46,6 +46,19 @@ ACT50_DATASET_REPO_ID
 TRAIN_DEVICE
 ```
 
+你如果使用 `lerobot-find-cameras opencv` 发现目标相机是 `OpenCV-0`，可以这样配置：
+
+```bash
+CAMERA_NAME=front
+CAMERA_TYPE=opencv
+CAMERA_INDEX=0
+CAMERA_WIDTH=640
+CAMERA_HEIGHT=480
+ROBOT_CAMERAS='{"front": {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}}'
+```
+
+这里的 `front` 会成为数据集里的相机名称，后续通常对应 `observation.images.front`。
+
 建议先保持：
 
 ```text
