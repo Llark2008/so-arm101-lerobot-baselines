@@ -37,8 +37,47 @@ if [[ "${output}" != *"--dataset.reset_time_s=10"* ]]; then
   exit 1
 fi
 
-if [[ "${output}" != *"--play_sounds=true"* ]]; then
-  echo "Expected record command to explicitly enable LeRobot voice prompts" >&2
+if [[ "${output}" != *"--resume=false"* ]]; then
+  echo "Expected record command to default to non-resume mode" >&2
   echo "${output}" >&2
+  exit 1
+fi
+
+if [[ "${output}" != *"--play_sounds=true"* ]]; then
+  echo "Expected record command to respect PLAY_SOUNDS=true" >&2
+  echo "${output}" >&2
+  exit 1
+fi
+
+resume_output="$(
+  DRY_RUN=1 \
+  LEROBOT_RECORD_CMD=lerobot-record \
+  ROBOT_TYPE=so101_follower \
+  ROBOT_PORT=/dev/test_follower \
+  ROBOT_ID=test_follower \
+  TELEOP_TYPE=so101_leader \
+  TELEOP_PORT=/dev/test_leader \
+  TELEOP_ID=test_leader \
+  DATASET_REPO_ID=Llark/test-dataset \
+  TASK_DESCRIPTION="Pick up the cube and place it into the box" \
+  RESUME=true \
+  "${ROOT_DIR}/scripts/record_dataset.sh" dataset_v0_20_fixed 17
+)"
+
+if [[ "${resume_output}" != *"--dataset.num_episodes=17"* ]]; then
+  echo "Expected resume command to record the requested number of additional episodes" >&2
+  echo "${resume_output}" >&2
+  exit 1
+fi
+
+if [[ "${resume_output}" != *"--resume=true"* ]]; then
+  echo "Expected resume command to include --resume=true" >&2
+  echo "${resume_output}" >&2
+  exit 1
+fi
+
+if [[ "${resume_output}" != *"--play_sounds=false"* ]]; then
+  echo "Expected record command to default voice prompts off when PLAY_SOUNDS is unset" >&2
+  echo "${resume_output}" >&2
   exit 1
 fi

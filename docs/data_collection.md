@@ -21,6 +21,24 @@ Pick up a cube and place it into a fixed box.
 - Keep lighting as stable as possible.
 - Stop and reset if the object leaves the intended workspace.
 
+## Recording Commands
+
+Start a new dataset:
+
+```bash
+DRY_RUN=0 DATASET_REPO_ID=Llark/so-arm101-pick-place-v0-20 ./scripts/record_dataset.sh dataset_v0_20_fixed 20
+```
+
+Continue an existing partial dataset:
+
+```bash
+DRY_RUN=0 PLAY_SOUNDS=false RESUME=true DATASET_REPO_ID=Llark/so-arm101-pick-place-v0-20 ./scripts/record_dataset.sh dataset_v0_20_fixed 17
+```
+
+When `RESUME=true`, the number at the end is the number of additional episodes to record in that run. If 3 episodes are already saved and the target is 20, record 17 more.
+
+Voice prompts are disabled by default because macOS `say` can overlap when an episode ends before the previous prompt finishes. Use the terminal log as the source of truth for `Recording episode`, `Reset the environment`, and keypress messages.
+
 ## What Counts as a Successful Demo
 
 A demo is successful if:

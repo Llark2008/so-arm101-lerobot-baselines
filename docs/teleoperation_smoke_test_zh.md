@@ -116,7 +116,7 @@ LeRobot recording 里有几个键会影响流程：
 Right arrow key pressed. Exiting loop...
 ```
 
-Rerun 窗口通常不会弹出“本轮已完成”的横幅。你需要看终端里的文字和语音提示来判断流程进入了 `Reset the environment` 还是下一条 episode。
+Rerun 窗口通常不会弹出“本轮已完成”的横幅。你需要看终端里的文字来判断流程进入了 `Reset the environment` 还是下一条 episode。
 
 如果 macOS 不允许终端监听键盘，这些按键可能没有反应。进入：
 
@@ -126,13 +126,13 @@ System Settings -> Privacy & Security -> Accessibility
 
 把你运行命令的应用加进去并打开权限，例如 Terminal、iTerm、VS Code 或 Codex。然后完全退出并重新打开这个终端应用，再重新运行 recording。
 
-正式录制脚本会显式传入：
+正式录制脚本默认会显式传入：
 
 ```text
---play_sounds=true
+--play_sounds=false
 ```
 
-如果仍然没有语音提示，先确认系统音量和输出设备；macOS 上 LeRobot 使用系统的 `say` 命令发声。
+原因是 macOS 上 LeRobot 使用系统的 `say` 命令发声，并且语音播放是异步的。如果你很快按右箭头结束 episode，上一句还没播完，下一句可能已经开始，导致同时听到 `Recording episode` 和 `Reset the environment`。这不会直接损坏数据，但会干扰操作判断。正式采集时建议保持 `PLAY_SOUNDS=false`，只看终端文字。
 
 ## 7. 如果提前完成 episode 或 reset 怎么办
 
