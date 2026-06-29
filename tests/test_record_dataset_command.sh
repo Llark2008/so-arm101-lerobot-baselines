@@ -14,6 +14,7 @@ output="$(
   TELEOP_ID=test_leader \
   DATASET_REPO_ID=Llark/test-dataset \
   TASK_DESCRIPTION="Pick up the cube and place it into the box" \
+  PLAY_SOUNDS=true \
   ROBOT_CAMERAS='{"front": {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}}' \
   "${ROOT_DIR}/scripts/record_dataset.sh" dataset_v0_20_fixed 1
 )"
@@ -32,6 +33,12 @@ fi
 
 if [[ "${output}" != *"--dataset.reset_time_s=10"* ]]; then
   echo "Expected record command to use the default 10 second reset time" >&2
+  echo "${output}" >&2
+  exit 1
+fi
+
+if [[ "${output}" != *"--play_sounds=true"* ]]; then
+  echo "Expected record command to explicitly enable LeRobot voice prompts" >&2
   echo "${output}" >&2
   exit 1
 fi

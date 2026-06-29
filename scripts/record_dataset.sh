@@ -34,9 +34,15 @@ cmd="${LEROBOT_RECORD_CMD:-lerobot-record} \
   --dataset.reset_time_s=${RESET_TIME_S:-10} \
   --dataset.fps=${FPS:-30} \
   --dataset.push_to_hub=false \
+  --play_sounds=${PLAY_SOUNDS:-true} \
   --display_data=true"
 
 echo "Dataset label: ${DATASET_NAME}"
+echo "Recording controls:"
+echo "  Right arrow: finish the current episode or reset phase early."
+echo "  Left arrow: discard and rerecord the current episode."
+echo "  Esc: stop the whole recording session."
+echo "Watch the terminal for keypress messages; Rerun does not show an episode-complete banner."
 run_cmd "${cmd}"
 
 echo "After recording, update results/data_log.csv for every episode."

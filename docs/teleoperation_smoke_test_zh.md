@@ -82,7 +82,7 @@ Smoke test 使用：
 DRY_RUN=0 ./scripts/teleoperate_smoke_test.sh
 ```
 
-它只控制机器人，不保存训练数据。
+它只控制机器人，不保存训练数据，也没有 episode / reset 阶段。这个模式下右箭头不会结束一轮录制，因为此时根本没有在录制 episode。
 
 如果你提前完成了 smoke test 动作，例如已经确认 follower 能跟随、夹爪能开合、相机也正常，不需要等任何倒计时。直接在终端按 `Ctrl+C` 退出即可。
 
@@ -110,7 +110,29 @@ LeRobot recording 里有几个键会影响流程：
 | 左箭头 | 当前 episode 失败，重新录这一条 |
 | Esc | 停止整个 recording |
 
-如果 macOS 不允许终端监听键盘，这些按键可能没有反应。那时先用固定 episode 时间完成采集，必要时用 `Ctrl+C` 停止。
+这些按键是由运行 `lerobot-record` 的 Python 进程监听的，不是 Rerun 左侧曲线面板里的按钮。按键被成功捕获时，终端会打印类似：
+
+```text
+Right arrow key pressed. Exiting loop...
+```
+
+Rerun 窗口通常不会弹出“本轮已完成”的横幅。你需要看终端里的文字和语音提示来判断流程进入了 `Reset the environment` 还是下一条 episode。
+
+如果 macOS 不允许终端监听键盘，这些按键可能没有反应。进入：
+
+```text
+System Settings -> Privacy & Security -> Accessibility
+```
+
+把你运行命令的应用加进去并打开权限，例如 Terminal、iTerm、VS Code 或 Codex。然后完全退出并重新打开这个终端应用，再重新运行 recording。
+
+正式录制脚本会显式传入：
+
+```text
+--play_sounds=true
+```
+
+如果仍然没有语音提示，先确认系统音量和输出设备；macOS 上 LeRobot 使用系统的 `say` 命令发声。
 
 ## 7. 如果提前完成 episode 或 reset 怎么办
 
