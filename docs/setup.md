@@ -41,6 +41,7 @@ Use this file as the reproducibility record for the local SO-ARM101 setup.
 | Date | Command / Dataset | Result | Notes |
 |---|---|---|---|
 | 2026-06-29 | `dataset_smoke_2`, `Llark/so-arm101-pick-place-smoke` | failed before episode recording | follower gripper motor id 6 reported `[RxPacketError] Input voltage error`; OpenCV-0 produced `640x360` frames while config expected `640x480` |
+| 2026-06-29 | `dataset_smoke_retry_2`, `Llark/so-arm101-pick-place-smoke-retry` | success | 2 episodes, 777 frames, 30 FPS, `640x360` front camera video; episode lengths 402 and 375 frames |
 
 ## Calibration Record
 
@@ -64,8 +65,8 @@ Add a top-down photo or diagram in `media/` and link it here.
 ## Week 0 Acceptance Criteria
 
 - [x] Arm can be calibrated.
-- [ ] Teleoperation starts reliably.
-- [ ] Camera stream is stable.
+- [x] Teleoperation starts reliably.
+- [x] Camera stream is stable.
 - [ ] Five consecutive teleoperated pick-and-place attempts succeed.
 - [ ] A 30-second teleoperation video is saved.
 - [ ] Workspace photo is saved.
