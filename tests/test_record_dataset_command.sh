@@ -14,6 +14,7 @@ output="$(
   TELEOP_ID=test_leader \
   DATASET_REPO_ID=Llark/test-dataset \
   TASK_DESCRIPTION="Pick up the cube and place it into the box" \
+  EPISODE_TIME_S=20 \
   PLAY_SOUNDS=true \
   ROBOT_CAMERAS='{"front": {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}}' \
   "${ROOT_DIR}/scripts/record_dataset.sh" dataset_v0_20_fixed 1
@@ -60,6 +61,7 @@ resume_output="$(
   TELEOP_ID=test_leader \
   DATASET_REPO_ID=Llark/test-dataset \
   TASK_DESCRIPTION="Pick up the cube and place it into the box" \
+  EPISODE_TIME_S=20 \
   RESUME=true \
   "${ROOT_DIR}/scripts/record_dataset.sh" dataset_v0_20_fixed 17
 )"

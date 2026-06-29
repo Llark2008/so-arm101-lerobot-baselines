@@ -43,6 +43,12 @@ Use this file as the reproducibility record for the local SO-ARM101 setup.
 | 2026-06-29 | `dataset_smoke_2`, `Llark/so-arm101-pick-place-smoke` | failed before episode recording | follower gripper motor id 6 reported `[RxPacketError] Input voltage error`; OpenCV-0 produced `640x360` frames while config expected `640x480` |
 | 2026-06-29 | `dataset_smoke_retry_2`, `Llark/so-arm101-pick-place-smoke-retry` | success | 2 episodes, 777 frames, 30 FPS, `640x360` front camera video; episode lengths 402 and 375 frames |
 
+## Dataset Recording Notes
+
+| Date | Dataset | Result | Notes |
+|---|---|---|---|
+| 2026-06-29 | `Llark/so-arm101-pick-place-v0-20` | success | 20 episodes, 7572 frames, 30 FPS, `640x360` front camera video, 46 MB local size; end-frame montage shows object inside box for all 20 episodes |
+
 ## Calibration Record
 
 | Date | Robot ID | Calibration status | Notes |
@@ -67,6 +73,6 @@ Add a top-down photo or diagram in `media/` and link it here.
 - [x] Arm can be calibrated.
 - [x] Teleoperation starts reliably.
 - [x] Camera stream is stable.
-- [ ] Five consecutive teleoperated pick-and-place attempts succeed.
+- [x] Five consecutive teleoperated pick-and-place attempts succeed.
 - [ ] A 30-second teleoperation video is saved.
 - [ ] Workspace photo is saved.
