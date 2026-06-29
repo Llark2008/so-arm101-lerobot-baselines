@@ -8,6 +8,26 @@
 - Confirm the arm is calibrated.
 - Try a dry-run command first and inspect all CLI arguments.
 
+## Recording Stops Before the First Episode
+
+If `lerobot-record` says `Stop recording` immediately and the traceback contains:
+
+```text
+Failed to write 'Return_Delay_Time' on id_=6 ... [RxPacketError] Input voltage error!
+```
+
+then recording did not actually start. For SO-101 follower arms in this project, motor id 6 is the `gripper`. This is a hardware or power condition reported by the Feetech servo, not a dataset parameter issue.
+
+Do this before retrying:
+
+- Stop recording and power down the follower arm.
+- Remove any object from the gripper and make sure the gripper is not forced against its mechanical end stop.
+- Check the follower power supply, current limit, USB/power cable, and controller board connection.
+- Check the gripper servo cable and the daisy-chain connection near the wrist/gripper.
+- Power-cycle the follower arm and retry teleoperation before running dataset recording.
+
+The follow-up `There is no status packet` message can be a cleanup-side effect after the first voltage error. Treat the first `Input voltage error` line as the root error.
+
 ## Teleoperation Feels Delayed
 
 - Lower camera resolution or FPS.
@@ -40,6 +60,7 @@
 - Avoid auto-focus changes if possible.
 - Keep lighting stable.
 - Watch for gripper or arm occluding the object at grasp time.
+- If OpenCV reports `frame width=640 or height=360 do not match configured width=640 or height=480`, update `.env` so `CAMERA_HEIGHT=360` and the `ROBOT_CAMERAS` JSON also uses `"height": 360`.
 
 ## Training Fails
 

@@ -10,7 +10,7 @@ Use this file as the reproducibility record for the local SO-ARM101 setup.
 | Leader device | SO-ARM101 / SO-101 leader arm |
 | Motors | TODO |
 | Power supply | TODO |
-| Camera | OpenCV-0, configured as `front` |
+| Camera | OpenCV-0, configured as `front`; observed frame size `640x360` |
 | Computer | TODO |
 | OS | TODO |
 | Table/workspace | TODO |
@@ -34,7 +34,13 @@ Use this file as the reproducibility record for the local SO-ARM101 setup.
 |---|---|---|---|
 | follower arm | `/dev/tty.usbmodem5B140341201` | TODO | calibrated successfully |
 | leader arm/controller | `/dev/tty.usbmodem5B141139861` | TODO | calibrated successfully |
-| camera | OpenCV index `0` | TODO | configured as `front` |
+| camera | OpenCV index `0` | TODO | configured as `front`, observed `640x360` during first record attempt |
+
+## Smoke Recording Notes
+
+| Date | Command / Dataset | Result | Notes |
+|---|---|---|---|
+| 2026-06-29 | `dataset_smoke_2`, `Llark/so-arm101-pick-place-smoke` | failed before episode recording | follower gripper motor id 6 reported `[RxPacketError] Input voltage error`; OpenCV-0 produced `640x360` frames while config expected `640x480` |
 
 ## Calibration Record
 
