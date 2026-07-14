@@ -219,6 +219,14 @@ episode_id,dataset,success,object_position,lighting,camera_ok,gripper_issue,coll
 
 ## 6. 训练第一个 ACT baseline：ACT-20
 
+如果本机训练速度太慢，并计划把数据同步到 Mac Studio 训练，请先阅读：
+
+```text
+docs/mac_studio_training_handoff_zh.md
+```
+
+该文档说明如何把 LeRobot 数据集复制到同步目录、如何在 Mac Studio 使用本地非同步输出目录训练、以及如何把训练好的 checkpoint 同步回当前连接机械臂的本机做真实评估。
+
 先 dry-run：
 
 ```bash
@@ -257,14 +265,32 @@ outputs/act_20demos/
 先 dry-run：
 
 ```bash
-POLICY_PATH=outputs/act_20demos/checkpoints/last/pretrained_model ./scripts/evaluate_policy.sh act_20_eval
+POLICY_PATH=checkpoints/act_20demos/pretrained_model ./scripts/evaluate_policy.sh act_20_eval
 ```
 
-确认 policy 路径和机器人端口正确后，再运行真实评估：
+确认 policy 路径和机器人端口正确后，先运行 1 次 smoke evaluation：
 
 ```bash
-DRY_RUN=0 POLICY_PATH=outputs/act_20demos/checkpoints/last/pretrained_model ./scripts/evaluate_policy.sh act_20_eval
+DRY_RUN=0 \
+POLICY_PATH=checkpoints/act_20demos/pretrained_model \
+EVAL_TRIALS=1 \
+EVAL_DATASET_REPO_ID=Llark/eval_act_20_smoke \
+./scripts/evaluate_policy.sh act_20_smoke
 ```
+
+1 次 smoke 通过后，再运行 20 次正式评估：
+
+```bash
+DRY_RUN=0 \
+POLICY_PATH=checkpoints/act_20demos/pretrained_model \
+EVAL_TRIALS=20 \
+EVAL_RESET_TIME_S=20 \
+EVAL_USE_TELEOP_RESET=true \
+EVAL_DATASET_REPO_ID=Llark/eval_act_20_eval \
+./scripts/evaluate_policy.sh act_20_eval
+```
+
+评估命令默认会在 reset 阶段接入 leader arm。正式 episode 中仍然由 policy 控制 follower；进入 reset 阶段后，用 leader 把 follower 拉回安全起始姿态，并把方块放回固定初始位置。准备好以后可以按右键提前结束 reset，进入下一轮。
 
 评估时做 20 次 trial。每次 trial 都填：
 

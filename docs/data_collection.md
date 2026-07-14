@@ -10,6 +10,7 @@ Pick up a cube and place it into a fixed box.
 |---|---:|---|---|
 | `dataset_v0_20_fixed` | 20 successful demos | fixed | first ACT baseline |
 | `dataset_v1_50_fixed` | 50 successful demos | fixed | stable ACT baseline |
+| `dataset_v1_50_position_varied` | 50 successful demos | controlled variation | address ACT-20 position sensitivity |
 | `dataset_v2_optional_multi_position` | 50-100 demos | varied | Version 0.2 candidate |
 
 ## Episode Rules
@@ -38,6 +39,28 @@ DRY_RUN=0 PLAY_SOUNDS=false RESUME=true DATASET_REPO_ID=Llark/so-arm101-pick-pla
 When `RESUME=true`, the number at the end is the number of additional episodes to record in that run. If 3 episodes are already saved and the target is 20, record 17 more.
 
 Voice prompts are disabled by default because macOS `say` can overlap when an episode ends before the previous prompt finishes. Use the terminal log as the source of truth for `Recording episode`, `Reset the environment`, and keypress messages.
+
+Recommended next dataset after ACT-20 evaluation:
+
+```bash
+DRY_RUN=0 \
+DATASET_REPO_ID=Llark/so-arm101-pick-place-v1-50-varied \
+EPISODE_TIME_S=35 \
+RESET_TIME_S=15 \
+PLAY_SOUNDS=false \
+./scripts/record_dataset.sh dataset_v1_50_position_varied 50
+```
+
+For this dataset, collect successful demonstrations with this target mix:
+
+| Group | Episodes | Content |
+|---|---:|---|
+| Fixed reference | 10 | Same setup as `dataset_v0_20_fixed` |
+| Cube position variation | 25 | Center, left, right, front, back, and small diagonals |
+| Box position variation | 5 | Small box shifts, about 1 cm, while keeping the target reachable |
+| Recovery demonstrations | 10 | Near-miss or imperfect alignment, then lift, re-align, grasp, lift, and place |
+
+The recovery pattern should explicitly include lifting before re-aligning. Do not demonstrate dragging the gripper at low height toward the box after a missed grasp.
 
 ## What Counts as a Successful Demo
 

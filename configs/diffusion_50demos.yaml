@@ -20,6 +20,13 @@ policy:
 training:
   output_dir: outputs/diffusion_50demos
   wandb_enable: "${WANDB_ENABLE}"
+  push_to_hub: "${POLICY_PUSH_TO_HUB}"
+  steps: "${TRAIN_STEPS}"
+  batch_size: "${TRAIN_BATCH_SIZE}"
+  num_workers: "${TRAIN_NUM_WORKERS}"
+  save_freq: "${TRAIN_SAVE_FREQ}"
+  log_freq: "${TRAIN_LOG_FREQ}"
+  eval_freq: "${TRAIN_EVAL_FREQ}"
   expected_artifact: outputs/diffusion_50demos/checkpoints/last/pretrained_model
 
 evaluation:

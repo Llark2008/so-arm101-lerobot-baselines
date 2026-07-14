@@ -10,6 +10,9 @@ __pycache__/
 .venv/
 venv/
 
+# Local editor/project notes
+.obsidian/
+
 # Large robot-learning artifacts
 data/
 datasets/
@@ -34,3 +37,4 @@ media/*.mp4
 media/*.mov
 media/*.avi
 media/*.mkv
+media/source/

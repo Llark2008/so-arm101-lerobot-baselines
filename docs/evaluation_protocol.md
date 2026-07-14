@@ -14,17 +14,28 @@ A trial is successful if:
 - No human intervention is required.
 - No unsafe collision occurs.
 
-## Required Fixed-Position Evaluation
+## Primary Evaluation Conditions
 
 | Model | Dataset | Trials |
 |---|---|---:|
 | ACT | 20 fixed demos | 20 |
-| ACT | 50 fixed demos | 20 |
-| Diffusion Policy | 50 fixed demos | 20 optional |
+| ACT | 50 position-varied demos | 20 |
+| Diffusion Policy | 50 position-varied demos | 20 optional |
+
+Use these condition labels in result CSVs:
+
+| Condition | Meaning |
+|---|---|
+| `fixed` | initial object and box layout closely match the original narrow setup |
+| `varied_initial_pose` | evaluation starts include varied cube orientation and minor setup variation already covered by the protocol |
+| `left_shift`, `right_shift`, `front_back_shift` | separately controlled shifted-position benchmark conditions |
+| `color_change`, `light_change` | separately controlled visual robustness conditions |
+
+The ACT-50 result in `results/act_50_eval.csv` uses `varied_initial_pose`. It should not be described as a separate out-of-distribution shifted-position benchmark unless a new evaluation is run with explicit shifted-condition groups.
 
 ## Light Generalization Evaluation
 
-Run this after ACT-50.
+Optional. Run this only if a stricter out-of-distribution benchmark is needed after the primary ACT-50 result.
 
 | Condition | Trials | Description |
 |---|---:|---|
@@ -75,3 +86,39 @@ Report:
 - representative success and failure clips
 
 Do not report a success rate without the trial count.
+
+## Real-Robot Evaluation Command
+
+For real SO-ARM101 evaluation, use `scripts/evaluate_policy.sh`. The script runs `lerobot-record` with `--policy.path`, not simulation `lerobot-eval`.
+
+Dry-run:
+
+```bash
+POLICY_PATH=checkpoints/act_20demos/pretrained_model ./scripts/evaluate_policy.sh act_20_eval
+```
+
+One-trial smoke evaluation:
+
+```bash
+DRY_RUN=0 \
+POLICY_PATH=checkpoints/act_20demos/pretrained_model \
+EVAL_TRIALS=1 \
+EVAL_DATASET_REPO_ID=Llark/eval_act_20_smoke \
+./scripts/evaluate_policy.sh act_20_smoke
+```
+
+Full ACT-20 fixed-position evaluation:
+
+```bash
+DRY_RUN=0 \
+POLICY_PATH=checkpoints/act_20demos/pretrained_model \
+EVAL_TRIALS=20 \
+EVAL_RESET_TIME_S=20 \
+EVAL_USE_TELEOP_RESET=true \
+EVAL_DATASET_REPO_ID=Llark/eval_act_20_eval \
+./scripts/evaluate_policy.sh act_20_eval
+```
+
+The evaluation dataset repo id must start with `eval_` after the slash because LeRobot uses that naming convention when a policy is provided.
+
+When `EVAL_USE_TELEOP_RESET=true`, the policy controls the robot during recorded rollout episodes, and the leader teleop controls the robot during reset phases. Use the reset phase to move the follower arm back to the starting pose and reset the object position. If this is disabled, LeRobot has no action source during reset and the arm will remain at the last policy pose.

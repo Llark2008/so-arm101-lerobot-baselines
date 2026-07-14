@@ -1,13 +1,13 @@
 experiment:
   name: act_50demos
   version: v0.1
-  purpose: stable ACT baseline on 50 fixed-position demonstrations
+  purpose: ACT baseline on 50 position-varied demonstrations
 
 dataset:
   repo_id: "${ACT50_DATASET_REPO_ID}"
-  local_name: dataset_v1_50_fixed
+  local_name: dataset_v1_50_position_varied
   episodes: 50
-  task: cube_pick_place_fixed
+  task: cube_pick_place_position_varied
 
 policy:
   type: act
@@ -19,6 +19,13 @@ policy:
 training:
   output_dir: outputs/act_50demos
   wandb_enable: "${WANDB_ENABLE}"
+  push_to_hub: "${POLICY_PUSH_TO_HUB}"
+  steps: "${TRAIN_STEPS}"
+  batch_size: "${TRAIN_BATCH_SIZE}"
+  num_workers: "${TRAIN_NUM_WORKERS}"
+  save_freq: "${TRAIN_SAVE_FREQ}"
+  log_freq: "${TRAIN_LOG_FREQ}"
+  eval_freq: "${TRAIN_EVAL_FREQ}"
   expected_artifact: outputs/act_50demos/checkpoints/last/pretrained_model
 
 evaluation:
